@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#315c9b">
+<title>الذكاء الاصطناعي في الواقع العملي</title>
+<style>
+:root{--navy:#18365f;--blue:#315c9b;--sky:#eaf2ff;--mint:#e8f5ee;--gold:#fff3d9;--ink:#243247;--muted:#64748b;--paper:#fff;--bg:#f3f6fb;--line:#e3eaf3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tahoma","Arial",sans-serif;line-height:1.9}
+header{background:linear-gradient(130deg,#17365f,#4778bb);color:white;padding:42px 20px 35px;text-align:center}
+header .tag{display:inline-block;background:#ffffff20;border:1px solid #ffffff55;border-radius:30px;padding:4px 15px;font-size:13px}
+header h1{font-size:clamp(25px,4vw,39px);margin:12px 0 5px}header p{margin:0;color:#e6efff}
+.wrap{max-width:1050px;margin:auto;padding:22px 17px 55px}
+nav{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:-2px auto 24px}
+nav a{color:var(--navy);background:white;border:1px solid var(--line);border-radius:22px;padding:7px 13px;text-decoration:none;font-size:13px;box-shadow:0 3px 12px #17365f08}
+section,.intro,.quiz{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:23px;margin:18px 0;box-shadow:0 8px 24px #17365f08}
+h2{font-size:22px;color:var(--blue);margin:0 0 12px;display:flex;align-items:center;gap:9px}
+h3{font-size:17px;color:var(--navy);margin:15px 0 6px}
+p{margin:8px 0}.lead{font-size:17px}.note{background:var(--sky);border-right:4px solid var(--blue);padding:13px 16px;border-radius:10px;margin-top:13px}
+.example{background:#f8fafc;border:1px dashed #cbd8e8;border-radius:12px;padding:13px 16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0}
+.card{padding:16px;border-radius:14px;background:#f8faff;border:1px solid var(--line)}
+.card b{display:block;color:var(--navy);font-size:17px;margin-bottom:5px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
+.step{text-align:center;padding:16px 10px;border-radius:14px;background:var(--sky)}
+.step:nth-child(2){background:var(--gold)}.step:nth-child(3){background:var(--mint)}
+.step .symbol{font-size:27px;display:block}
+table{width:100%;border-collapse:collapse;margin:13px 0;border-radius:10px;overflow:hidden}
+th,td{padding:11px;border:1px solid var(--line);text-align:right;vertical-align:top}
+th{background:#edf3fc;color:var(--navy)}
+ul{padding-right:23px;margin:7px 0}li{margin:4px 0}
+.question{padding:14px 0;border-bottom:1px solid var(--line)}.question:last-of-type{border:0}
+.question p{font-weight:bold;margin:0 0 8px}
+label.option{display:block;padding:7px 10px;margin:5px 0;border:1px solid var(--line);border-radius:9px;cursor:pointer}
+label.option:hover{background:#f3f7ff}
+button{border:0;background:var(--blue);color:white;border-radius:10px;padding:11px 22px;font:inherit;cursor:pointer;margin-top:12px}
+button:hover{background:var(--navy)}#result{font-weight:bold;margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:12px}
+.teacher-name{margin:0 0 10px;color:#fff;font-weight:bold;font-size:15px}
+@media(max-width:600px){.steps{grid-template-columns:1fr}.wrap{padding:14px 11px 35px}section,.intro,.quiz{padding:17px}header{padding:32px 15px}}
+@media print{body{background:white}.wrap{max-width:none}nav,button{display:none!important}section,.intro,.quiz{box-shadow:none;break-inside:avoid}}
+
+.gallery-section{background:#fff;border:1px solid var(--line);border-radius:18px;padding:23px;margin:18px 0;box-shadow:0 8px 24px #17365f08}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:16px}
+.gallery-card{margin:0;padding:10px;background:#f8faff;border:1px solid var(--line);border-radius:14px;color:var(--ink);text-align:right;width:100%;transition:transform .18s,box-shadow .18s}
+.gallery-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px #17365f18;background:#fff}
+.gallery-card svg{width:100%;height:auto;display:block;border-radius:10px;margin-bottom:7px}
+.gallery-card b,.gallery-card span{display:block}.gallery-card b{color:var(--navy);font-size:15px}.gallery-card span{font-size:12px;color:var(--muted)}
+.image-modal{display:none;position:fixed;inset:0;background:#101b2deF;z-index:99;align-items:center;justify-content:center;flex-direction:column;padding:22px}
+.image-modal.open{display:flex}.image-modal svg{width:min(92vw,900px);max-height:75vh;background:white;border-radius:18px}
+.image-modal p{color:white}.modal-close{position:absolute;top:15px;left:18px;background:white;color:#18365f;font-size:27px;padding:2px 14px;margin:0}
+@media(max-width:650px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-section{padding:17px}}
+@media(max-width:390px){.gallery{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header>
+  <p class="teacher-name">إعداد المعلمة: أ. بشاير الحربي</p>
+  <span class="tag">شرح تعليمي مبسط</span>
+  <h1>الذكاء الاصطناعي في الواقع العملي</h1>
+  <p>نتعرّف كيف يتعلم الحاسب، ويفهم اللغة، ويتفاعل معنا في حياتنا اليومية</p>
+</header>
+<div class="wrap">
+<nav aria-label="التنقل بين أجزاء الدرس">
+  <a href="#learning">تعلم الآلة</a><a href="#nlp">معالجة اللغة</a><a href="#cycle">كيف يعمل؟</a>
+  <a href="#speech">التعرف على الكلام</a><a href="#assistant">المساعد الصوتي</a><a href="#life">في حياتنا</a><a href="#ethics">الأخلاقيات</a><a href="#quiz">اختبري فهمك</a>
+</nav>
+
+<div class="intro">
+<h2>💡 فكرة الدرس</h2>
+<p class="lead">الذكاء الاصطناعي ليس مجرد جهاز ينفذ أوامر؛ فهو يستطيع التعلم من البيانات، والتعرف على الأنماط، وفهم ما نقوله أو نكتبه، ثم تقديم استجابة تساعدنا.</p>
+<div class="note"><b>تذكّري:</b> سنتعرف في هذا الشرح على المفاهيم والأمثلة وأخلاقيات الاستخدام، دون خطوات إنشاء التطبيق العملي.</div>
+</div>
+
+<section class="gallery-section" id="gallery">
+<h2>🖼️ معرض الصور التوضيحية</h2>
+<p>شاهدي الصور وتأملي كيف تظهر تقنيات الذكاء الاصطناعي في مواقف مختلفة. اضغطي على أي صورة لتكبيرها.</p>
+<div class="gallery">
+  <button class="gallery-card" type="button" onclick="showImage('machine')">
+    <svg viewBox="0 0 320 190" role="img" aria-label="تعلم الآلة"><rect width="320" height="190" rx="18" fill="#eaf2ff"/><rect x="28" y="40" width="78" height="48" rx="9" fill="#fff" stroke="#7da4dc" stroke-width="3"/><rect x="28" y="105" width="78" height="48" rx="9" fill="#fff" stroke="#7da4dc" stroke-width="3"/><circle cx="67" cy="64" r="12" fill="#75a7e8"/><path d="M50 137q17-26 34 0" fill="none" stroke="#4d8dcb" stroke-width="5" stroke-linecap="round"/><path d="M107 64L145 92M107 129L145 99" stroke="#6a91c8" stroke-width="4" stroke-linecap="round"/><circle cx="180" cy="95" r="38" fill="#315c9b"/><path d="M164 95h32M180 79v32M168 83l24 24M192 83l-24 24" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M218 95h34" stroke="#6a91c8" stroke-width="4"/><rect x="253" y="69" width="43" height="52" rx="8" fill="#d9f1e5" stroke="#58a780" stroke-width="3"/><path d="M263 84h23M263 96h23M263 108h15" stroke="#58a780" stroke-width="3" stroke-linecap="round"/></svg>
+    <b>تعلم الآلة</b><span>التعلم من البيانات والأمثلة</span>
+  </button>
+  <button class="gallery-card" type="button" onclick="showImage('language')">
+    <svg viewBox="0 0 320 190" role="img" aria-label="معالجة اللغة الطبيعية"><rect width="320" height="190" rx="18" fill="#eef7f7"/><path d="M35 42h112a14 14 0 0 1 14 14v43a14 14 0 0 1-14 14H82l-24 19v-19H49a14 14 0 0 1-14-14V56a14 14 0 0 1 10-14" fill="#fff" stroke="#69aaa8" stroke-width="3"/><circle cx="68" cy="77" r="6" fill="#4d9b9a"/><circle cx="96" cy="77" r="6" fill="#4d9b9a"/><circle cx="124" cy="77" r="6" fill="#4d9b9a"/><path d="M175 93h32" stroke="#4d9b9a" stroke-width="4" stroke-linecap="round"/><path d="M198 83l11 10-11 10" fill="none" stroke="#4d9b9a" stroke-width="4" stroke-linecap="round"/><circle cx="250" cy="91" r="39" fill="#315c9b"/><path d="M231 85q19-20 38 0M231 99q19 20 38 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="250" cy="92" r="5" fill="#fff"/></svg>
+    <b>معالجة اللغة الطبيعية</b><span>فهم الكلمات والسياق</span>
+  </button>
+  <button class="gallery-card" type="button" onclick="showImage('cycle')">
+    <svg viewBox="0 0 320 190" role="img" aria-label="الإدخال والمعالجة والإخراج"><rect width="320" height="190" rx="18" fill="#f5f7fc"/><rect x="14" y="58" width="82" height="76" rx="13" fill="#dceaff"/><rect x="119" y="58" width="82" height="76" rx="13" fill="#fff0ce"/><rect x="224" y="58" width="82" height="76" rx="13" fill="#ddf3e5"/><path d="M98 96h17m-7-8 8 8-8 8M203 96h17m-7-8 8 8-8 8" fill="none" stroke="#607da8" stroke-width="4" stroke-linecap="round"/><path d="M55 79v25m-12-12h24" stroke="#315c9b" stroke-width="4" stroke-linecap="round"/><circle cx="160" cy="94" r="20" fill="#e2ae4e"/><path d="M151 94h18M160 85v18" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M245 83h40v27h-40z" fill="none" stroke="#32865a" stroke-width="4"/><path d="M252 101l8-8 7 6 9-11" fill="none" stroke="#32865a" stroke-width="3" stroke-linecap="round"/></svg>
+    <b>دورة العمل</b><span>إدخال ← معالجة ← إخراج</span>
+  </button>
+  <button class="gallery-card" type="button" onclick="showImage('speech')">
+    <svg viewBox="0 0 320 190" role="img" aria-label="التعرف على الكلام"><rect width="320" height="190" rx="18" fill="#eef4ff"/><rect x="35" y="34" width="104" height="122" rx="17" fill="#fff" stroke="#8ba9d7" stroke-width="4"/><rect x="74" y="48" width="26" height="42" rx="13" fill="#4e80bd"/><path d="M62 78v8a25 25 0 0 0 50 0v-8M87 111v18m-15 0h30" fill="none" stroke="#4e80bd" stroke-width="4" stroke-linecap="round"/><path d="M156 95h28m-8-9 9 9-9 9" fill="none" stroke="#6388bd" stroke-width="4" stroke-linecap="round"/><rect x="198" y="48" width="91" height="93" rx="12" fill="#fff" stroke="#74a6d4" stroke-width="3"/><path d="M214 75h58M214 91h48M214 107h55" stroke="#4e80bd" stroke-width="5" stroke-linecap="round"/></svg>
+    <b>التعرف على الكلام</b><span>تحويل الصوت إلى نص</span>
+  </button>
+  <button class="gallery-card" type="button" onclick="showImage('assistant')">
+    <svg viewBox="0 0 320 190" role="img" aria-label="المساعد الصوتي"><rect width="320" height="190" rx="18" fill="#eef7f5"/><ellipse cx="151" cy="151" rx="78" ry="12" fill="#cbded9"/><rect x="92" y="65" width="118" height="83" rx="30" fill="#263d5c"/><rect x="105" y="52" width="92" height="36" rx="18" fill="#385d87"/><circle cx="151" cy="105" r="12" fill="#8fd5ce"/><path d="M226 69q24 25 0 50M242 56q38 38 0 76M77 69Q53 94 77 119M61 56Q23 94 61 132" fill="none" stroke="#58a9a3" stroke-width="5" stroke-linecap="round"/><path d="M130 31q21-17 42 0" fill="none" stroke="#e2aa4b" stroke-width="5" stroke-linecap="round"/></svg>
+    <b>المساعد الصوتي</b><span>يستمع ويفهم ويستجيب</span>
+  </button>
+  <button class="gallery-card" type="button" onclick="showImage('daily')">
+    <svg viewBox="0 0 320 190" role="img" aria-label="الذكاء الاصطناعي في الحياة اليومية"><rect width="320" height="190" rx="18" fill="#f3f7ff"/><circle cx="83" cy="77" r="25" fill="#f4c75e"/><path d="M50 117q5-34 33-34t34 34" fill="#b8d5f5"/><path d="M53 125h62" stroke="#6b91c3" stroke-width="4" stroke-linecap="round"/><circle cx="236" cy="85" r="43" fill="#dcecff" stroke="#7098ce" stroke-width="3"/><path d="M193 85h86M236 42q-28 43 0 86M236 42q28 43 0 86M201 62h70M201 108h70" fill="none" stroke="#7098ce" stroke-width="3"/><path d="M145 57q25-18 48 0v42h-48z" fill="#fff" stroke="#70a4c5" stroke-width="3"/><path d="M153 72h31M153 84h23" stroke="#70a4c5" stroke-width="3" stroke-linecap="round"/></svg>
+    <b>في حياتنا اليومية</b><span>الطقس والترجمة وغيرها</span>
+  </button>
+</div>
+</section>
+<div class="image-modal" id="imageModal" onclick="hideImage()">
+  <button class="modal-close" type="button" aria-label="إغلاق" onclick="hideImage()">×</button>
+  <div id="modalContent"></div>
+  <p>اضغطي في أي مكان لإغلاق الصورة</p>
+</div>
+
+<section id="learning">
+<h2>1. ما المقصود بتعلم الآلة؟ (Machine Learning)</h2>
+<p>تعلم الآلة هو جزء من الذكاء الاصطناعي، يساعد أجهزة الحاسب على التعلم من البيانات والتجربة، كما يتعلم البشر من خلال الممارسة.</p>
+<p>بدلاً من أن نُملي على الحاسب ما يجب فعله بدقة في كل مرة، يتعرف الحاسب على أنماط من خلال التعرض لأمثلة متعددة. وباستخدام هذه المعرفة يستطيع إجراء التنبؤات.</p>
+<div class="example"><b>مثال: المساعد الصوتي</b>
+<ol><li>يستمع إلى ملايين الأصوات واللهجات والكلمات والتعبيرات.</li><li>يتعلم كيفية نطق الكلمات بشكل مختلف.</li><li>مع مرور الوقت يصبح أكثر قدرة على فهم الجميع، وليس لهجة أو صوتاً واحداً فقط.</li></ol></div>
+<div class="note"><b>ناقشي:</b> هل يمكن للذكاء الاصطناعي أن يخطئ أثناء التعلم؟</div>
+</section>
+
+<section id="nlp">
+<h2>2. ما المقصود بمعالجة اللغة الطبيعية؟ (NLP)</h2>
+<p>تساعد معالجة اللغة الطبيعية أجهزة الحاسب على فهم معنى ما يقوله الناس أو يكتبونه. ويتعلم الحاسب من أمثلة لغوية كثيرة، ويدرس كيفية ظهور الكلمات معاً، كما يتعلم أنماط المعنى.</p>
+<p>وتجمع معالجة اللغة الطبيعية بين قواعد اللغة وتعلم الآلة لفهم الجمل، واللغة الدارجة، والأسئلة، والعواطف.</p>
+<div class="grid">
+<div class="card"><b>اختلاف التعبير</b>«أشعل الضوء» و«أوقد الضوء» عبارتان مختلفتان، لكنهما تعنيان الشيء نفسه.</div>
+<div class="card"><b>فهم السياق</b>«هل يمكنك فتح النافذة؟» تختلف عن «هل يمكنك فتح الملف؟» رغم استخدام كلمة «فتح» في العبارتين.</div>
+<div class="card"><b>فهم المقصود</b>قد تكون عبارة «كيف حالك؟» تحية معتادة، وليست دائماً سؤالاً يتطلب شرحاً طويلاً.</div>
+</div>
+<div class="note"><b>ناقشي:</b> لماذا يعد فهم معاني الكلمات أصعب من مجرد سماعها؟</div>
+</section>
+
+<section id="cycle">
+<h2>3. كيف يعمل الذكاء الاصطناعي؟</h2>
+<p>يُعطى نظام الذكاء الاصطناعي أمثلة عديدة تسمى بيانات. ثم يبحث عن أنماط في هذه البيانات، ويتحسن بمرور الوقت من خلال التدريب المتكرر، وبعد تدريبه يستطيع اتخاذ قرارات أو عمل تخمينات بشأن أشياء جديدة لم يرها من قبل.</p>
+<div class="steps">
+<div class="step"><span class="symbol">📥</span><b>الإدخال</b><br>استقبال البيانات أو السؤال.</div>
+<div class="step"><span class="symbol">🧠</span><b>المعالجة</b><br>تحليل البيانات وفهمها.</div>
+<div class="step"><span class="symbol">📤</span><b>الإخراج</b><br>تقديم النتيجة أو الإجابة.</div>
+</div>
+<h3>مثال: السؤال عن الطقس</h3>
+<ul><li><b>الإدخال:</b> تسألين «ما هو الطقس اليوم؟»</li><li><b>المعالجة:</b> يحول الذكاء الاصطناعي صوتك إلى نص ويفهم المعنى باستخدام معالجة اللغة الطبيعية.</li><li><b>الإخراج:</b> يقدم إجابة عن حالة الطقس.</li></ul>
+<div class="note"><b>ناقشي:</b> هل يمكنك التفكير في تطبيق آخر يستقبل البيانات، ويعالجها، ثم يقوم بإخراجها؟</div>
+</section>
+
+<section id="speech">
+<h2>4. ما المقصود بالتعرف على الكلام؟ (Speech Recognition)</h2>
+<p>يمكن التعرف على الكلام جهاز الحاسب من الاستماع إلى اللغة المنطوقة وتحويلها إلى نص مكتوب.</p>
+<div class="example"><b>مثال من جوالك:</b> عندما تضغطين على زر الميكروفون في لوحة المفاتيح وتتحدثين، يحوّل الجهاز كلامك إلى كلمات مكتوبة.</div>
+<h3>يُستخدم في:</h3>
+<ul><li>المساعدات الصوتية.</li><li>الكتابة الصوتية.</li><li>أدوات تعلم اللغة والتحقق من النطق.</li><li>أجهزة المنزل الذكي.</li></ul>
+<div class="note"><b>ناقشي:</b> ما المشكلات التي قد تحدث إذا أساء الذكاء الاصطناعي فهم ما يقوله شخص ما؟</div>
+</section>
+
+<section id="assistant">
+<h2>5. ما المقصود بالمساعد الصوتي؟</h2>
+<p>المساعد الصوتي أداة ذكاء اصطناعي تستمع إلى صوتك، وتفهم ما تقولينه، وتستجيب له بطريقة مفيدة.</p>
+<div class="grid">
+<div class="card"><b>💬 الإجابة عن الأسئلة</b>يجيب عن استفسارات المستخدم.</div>
+<div class="card"><b>🎵 تشغيل الموسيقى</b>يشغّل ما تطلبينه منه.</div>
+<div class="card"><b>⏰ التذكيرات والتنبيهات</b>يضبط تذكيراً أو منبهاً.</div>
+<div class="card"><b>🧭 وصف الاتجاهات</b>يساعد في معرفة الاتجاهات.</div>
+</div>
+<h3>كيف يفهم المساعد الصوتي كلامك؟</h3>
+<ol><li><b>التعرف على الكلام:</b> يحول صوتك إلى نص.</li><li><b>معالجة اللغة الطبيعية:</b> يفهم رسالتك ومعنى السؤال.</li><li><b>تحويل النص إلى كلام:</b> يقدم لك رداً صوتياً.</li></ol>
+<p>ومن أمثلته: Siri وGoogle Assistant.</p>
+<div class="note"><b>ناقشي:</b> هل سبق لك استخدام مساعد صوتي؟ ماذا سألته؟ وكيف استطاع فهم سؤالك؟</div>
+</section>
+
+<section id="life">
+<h2>6. أمثلة على الذكاء الاصطناعي في الحياة اليومية</h2>
+<div class="grid">
+<div class="card"><b>🌤️ التنبؤ بالطقس</b>يمكن للذكاء الاصطناعي توفير معلومات تنبؤية عن الطقس، من خلال تحليل كميات هائلة من البيانات من مصادر متنوعة.</div>
+<div class="card"><b>🌐 أدوات الترجمة</b>تستخدم الذكاء الاصطناعي لفهم المعنى، وليس ترجمة الكلمات فقط.</div>
+</div>
+</section>
+
+<section id="ethics">
+<h2>7. أخلاقيات الذكاء الاصطناعي</h2>
+<p>يعد استخدام الذكاء الاصطناعي فعالاً، ولكن يجب أن نفكر ملياً في كيفية استخدامه. ويركز الدرس على ثلاثة مبادئ:</p>
+<div class="grid">
+<div class="card"><b>👥 الشمولية</b>يجب أن يعمل الذكاء الاصطناعي للجميع، بغض النظر عن اللغة أو اللهجة أو مدى القدرة.<p><b>مثال:</b> أن يفهم المساعد الصوتي لهجات مختلفة.</p></div>
+<div class="card"><b>🔒 الخصوصية</b>تجمع أدوات الذكاء الاصطناعي والمساعدات الصوتية بيانات شخصية، مثل صوتك أو موقعك؛ لذلك يجب أن تطلب الإذن وتحمي المعلومات.<p><b>مثال:</b> عدم مشاركة الموقع الشخصي دون موافقة.</p></div>
+<div class="card"><b>⚖️ المساءلة</b>قد يخطئ الذكاء الاصطناعي؛ لذلك تتشارك الشركات والمطورون والمستخدمون مسؤولية استخدامه بحكمة.<p><b>مثال:</b> التحقق من المعلومات التي يقدمها روبوت المحادثة قبل استخدامها في المشروع المدرسي.</p></div>
+</div>
+<div class="example"><b>موقف للتفكير:</b><br>استخدمت طالبة روبوت دردشة لكتابة مشروع مدرسي، وأعطاها معلومات غير صحيحة. لم تتحقق منها فخسرت درجاتها. ما التصرف الصحيح؟</div>
+</section>
+
+<div class="quiz" id="quiz">
+<h2>🎯 اختبري فهمك</h2>
+<p>اختاري الإجابة الصحيحة لكل سؤال، ثم اضغطي «تصحيح الإجابات».</p>
+<form id="quizForm">
+<div class="question"><p>1. أي تقنية تساعد الحاسب على التعلم من البيانات والأمثلة؟</p>
+<label class="option"><input type="radio" name="q1" value="0"> معالجة اللغة الطبيعية</label>
+<label class="option"><input type="radio" name="q1" value="1"> تعلم الآلة</label>
+<label class="option"><input type="radio" name="q1" value="2"> التعرف على الكلام</label></div>
+<div class="question"><p>2. ما وظيفة معالجة اللغة الطبيعية؟</p>
+<label class="option"><input type="radio" name="q2" value="0"> فهم معاني الكلمات والجمل</label>
+<label class="option"><input type="radio" name="q2" value="1"> تشغيل الجهاز</label>
+<label class="option"><input type="radio" name="q2" value="2"> تخزين الصور</label></div>
+<div class="question"><p>3. عندما يحول الجوال صوتك إلى نص مكتوب، فهو يستخدم:</p>
+<label class="option"><input type="radio" name="q3" value="0"> التنبؤ بالطقس</label>
+<label class="option"><input type="radio" name="q3" value="1"> التعرف على الكلام</label>
+<label class="option"><input type="radio" name="q3" value="2"> الشمولية</label></div>
+<div class="question"><p>4. ما الترتيب الصحيح لدورة عمل الذكاء الاصطناعي؟</p>
+<label class="option"><input type="radio" name="q4" value="0"> الإخراج ثم الإدخال ثم المعالجة</label>
+<label class="option"><input type="radio" name="q4" value="1"> المعالجة ثم الإخراج ثم الإدخال</label>
+<label class="option"><input type="radio" name="q4" value="2"> الإدخال ثم المعالجة ثم الإخراج</label></div>
+<div class="question"><p>5. حماية صوت المستخدم وموقعه تندرج تحت مبدأ:</p>
+<label class="option"><input type="radio" name="q5" value="0"> الخصوصية</label>
+<label class="option"><input type="radio" name="q5" value="1"> المساءلة</label>
+<label class="option"><input type="radio" name="q5" value="2"> التنبؤ</label></div>
+<div class="question"><p>6. إذا أعطاك الذكاء الاصطناعي معلومة، فما التصرف الصحيح؟</p>
+<label class="option"><input type="radio" name="q6" value="0"> نقلها مباشرة دون مراجعة</label>
+<label class="option"><input type="radio" name="q6" value="1"> التحقق منها من مصادر موثوقة</label>
+<label class="option"><input type="radio" name="q6" value="2"> تجاهل جميع المعلومات</label></div>
+<button type="button" onclick="gradeQuiz()">تصحيح الإجابات</button>
+<button type="reset" style="background:#64748b">إعادة المحاولة</button>
+<div id="result" aria-live="polite"></div>
+</form>
+</div>
+<footer>إعداد المعلمة: أ. بشاير الحربي</footer>
+</div>
+<script>
+function gradeQuiz(){
+ const key={q1:"1",q2:"0",q3:"1",q4:"2",q5:"0",q6:"1"};
+ let score=0,answered=0;
+ for(const [q,a] of Object.entries(key)){
+  const chosen=document.querySelector('input[name="'+q+'"]:checked');
+  if(chosen){answered++;if(chosen.value===a)score++;}
+ }
+ const result=document.getElementById('result');
+ if(answered<6){result.textContent='أجيبي عن جميع الأسئلة أولاً. أجبتِ عن '+answered+' من 6.';return;}
+ result.textContent='نتيجتك: '+score+' من 6. '+(score===6?'🌟 ممتاز!':score>=4?'👏 أحسنتِ!':'حاولي مراجعة الدرس ثم أعيدي المحاولة.');
+}
+document.getElementById('quizForm').addEventListener('reset',()=>{document.getElementById('result').textContent='';});
+
+function showImage(id){
+ const card=[...document.querySelectorAll('.gallery-card')].find(el=>el.getAttribute('onclick').includes("'"+id+"'"));
+ if(!card)return;
+ const svg=card.querySelector('svg').cloneNode(true);
+ document.getElementById('modalContent').replaceChildren(svg);
+ document.getElementById('imageModal').classList.add('open');
+}
+function hideImage(){document.getElementById('imageModal').classList.remove('open');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideImage();});
+
+</script>
+</body>
+</html>
